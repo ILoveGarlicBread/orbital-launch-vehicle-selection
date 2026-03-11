@@ -10,8 +10,8 @@ import (
 	"strconv"
 
 	// ✅ MODULE PATHS
-	"github.com/ILoveGarlicBread/OrbitalLogisticPlanner/pkg/mcdm"
-	"github.com/ILoveGarlicBread/OrbitalLogisticPlanner/pkg/physics"
+	"github.com/ILoveGarlicBread/OrbitalLaunchVehicleSelection/pkg/mcdm"
+	"github.com/ILoveGarlicBread/OrbitalLaunchVehicleSelection/pkg/physics"
 )
 
 type RocketSpec struct {
@@ -76,12 +76,12 @@ func main() {
 	fs := http.FileServer(http.Dir("./static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 	http.HandleFunc("/", handleHome)
-	fmt.Println("🚀 Orbital Logistic Planner online at http://localhost:8080")
+	fmt.Println("🚀 Orbital Launch Vehicle Selection online at http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 
 func handleHome(w http.ResponseWriter, r *http.Request) {
-	data := PageData{AppName: "Orbital Logistic Planner", Payload: 500, Orbit: 400, WeightCost: 50, WeightRel: 50}
+	data := PageData{AppName: "Orbital Launch Vehicle Selection", Payload: 500, Orbit: 400, WeightCost: 50, WeightRel: 50}
 	if r.Method == http.MethodPost { processCalculation(r, &data) }
 	render(w, data)
 }
