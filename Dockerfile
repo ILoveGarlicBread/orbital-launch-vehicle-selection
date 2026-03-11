@@ -19,7 +19,6 @@ WORKDIR /app
 COPY --from=builder /app/launcher .
 
 # Copy your frontend folders so the Go server can render them
-COPY --from=builder /app/static ./static
 COPY --from=builder /app/templates ./templates
 
 # Tell the container which port your Go app uses
